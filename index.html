@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATTERN RETRIEVAL: MEMORY</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Press+Start+2P&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="crt-overlay"></div>
+  
+  <nav class="topnav">
+    <div class="brand"><span class="dot"></span>PATTERN RETRIEVAL: MEMORY</div>
+    <div class="status">STATUS: <span class="on statuspulse">ONLINE</span></div>
+  </nav>
+
+  <!-- Screen 1: Family Selection -->
+  <main id="screen-select" class="screen active">
+    <div class="hud-frame">
+      <div class="sec-tag">▸ INITIALIZE SEQUENCE</div>
+      <h2 class="sec-title">choose your family</h2>
+      <p class="sec-lead">Select a character class to load its specimens into the retrieval grid. Each family exhibits distinct phosphor anomalies and mnemonic patterns.</p>
+      
+      <div class="roster" id="family-roster">
+        <!-- Generated via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Screen 2: Game Board -->
+  <main id="screen-game" class="screen">
+    <div class="hud-frame">
+      <div class="game-header">
+        <div class="game-meta">
+          <div class="sec-tag">▸ RETRIEVAL IN PROGRESS</div>
+          <h2 class="sec-title" id="current-family-title">FAMILY_NAME</h2>
+          <div class="level-indicator">LEVEL <span id="current-level">1</span> // 3</div>
+        </div>
+        <div class="stats-panel">
+          <div class="stat-box">
+            <div class="stat-label">TIME</div>
+            <div class="stat-value"><span id="time">00</span>s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">MOVES</div>
+            <div class="stat-value" id="moves">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="game-board" class="game-board">
+        <!-- Cards generated via JS -->
+      </div>
+      
+      <div class="game-controls">
+        <button class="btn btn-red" id="btn-quit">▸ ABORT SEQUENCE</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for Level Complete / Win -->
+  <div id="modal" class="modal">
+    <div class="modal-content hud-frame">
+      <h2 class="sec-title" id="modal-title">SEQUENCE COMPLETE</h2>
+      <div class="modal-body">
+        <p class="modal-msg" id="modal-msg">Specimens successfully recalled.</p>
+        <div class="modal-stats">
+          <p>TIME: <span id="modal-time" class="highlight"></span>s</p>
+          <p>MOVES: <span id="modal-moves" class="highlight"></span></p>
+        </div>
+      </div>
+      <div class="modal-actions" id="modal-actions">
+        <!-- Buttons injected via JS depending on state -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
